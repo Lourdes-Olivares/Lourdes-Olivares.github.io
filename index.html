@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Querida Martina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --accent:#ff6fb5;
+      --accent-2:#ffd17a;
+      --muted:#6b6b6b;
+      --shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{background: linear-gradient(180deg,var(--bg), #fffdf6); display:flex;align-items:center;justify-content:center;padding:32px; font-family:'Great Vibes', 'Dancing Script', cursive, Montserrat, sans-serif;}
+    .card{
+      width:100%;max-width:920px;background:var(--card);border-radius:20px;padding:36px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .topbar{display:flex;align-items:center;gap:18px}
+    .badge{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff9acc);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px rgba(255,111,181,0.18)}
+    .badge h1{margin:0;font-family:'Dancing Script',cursive;font-size:28px;color:#fff}
+    h2{font-family:'Dancing Script',cursive;margin:6px 0 0;font-size:36px;color:#333}
+    p.lead{margin:14px 0 0;color:var(--muted);font-size:16px}
+
+    .letter{ margin-top:28px;background:#fff3e0;
+      padding:26px;border-radius:14px;border:1px solid rgba(0,0,0,0.03);
+    }
+    .letter p{line-height:1.6;margin:12px 0;font-size:18px;color:#2b2b2b}
+    .signature{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+    .from{font-family:'Dancing Script',cursive;font-size:28px;color:var(--accent);}
+    .extras{font-size:14px;color:var(--muted)}
+
+    /* confetti */
+    .confetti{position:absolute;inset:0;pointer-events:none}
+    .piece{position:absolute;width:10px;height:16px;opacity:0;transform-origin:center;animation:fall 3.8s linear infinite}
+    @keyframes fall{
+      0%{transform:translateY(-10vh) rotate(0deg);opacity:1}
+      100%{transform:translateY(110vh) rotate(540deg);opacity:0}
+    }
+
+    /* footer actions */
+    .actions{display:flex;gap:10px;margin-top:18px}
+    button{background:var(--accent);border:0;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,111,181,0.12)}
+    button.alt{background:transparent;color:var(--accent);border:2px solid rgba(255,111,181,0.12)}
+
+    /* responsive */
+    @media (max-width:640px){
+      .badge{width:68px;height:68px}
+      h2{font-size:26px}
+      .letter p{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="confetti" id="confetti"></div>
+    <div class="topbar">
+      <img src= "marco2.png" alt="marco" style="position:absolute;top:23px;right:61%;transform:translateX(-150%);width:260px;pointer-events:none;z-index:2;width:15%;height:15%;">
+      <div class="badge"><img src="carta martina.jpeg" alt="Foto" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+      <div>
+        <h2>Feliz 15, Martina</h2>
+        <p class="lead">Una carta hecha con cariño para tu día tan especial.</p>
+      </div>
+    </div>
+
+    <div class="letter" aria-label="Carta de cumpleaños a Martina">
+      <p>Querida <strong>Martina</strong>,</p>
+
+      <p>Hoy cumplís <strong>15 años</strong> y mi vida parece un poco más brillante sólo porque tú estás aquí. Me emociona celebrar cada sonrisa que regalas, cada recuerdo compartido y la forma en que convertís lo cotidiano en algo único.</p>
+
+      <p>En estos quince años has creado un corazón gigante, valiente, curioso, lleno de ternura y amor. Espero que sigas caminando con la misma pasión, que tus sueños encuentren alas y que nunca te falten ganas de explorar, reír y soñar en grande.</p>
+
+      <p>Deseo que a lo largo de tu vida encuentres amistades sinceras que te acompañen, aventuras que te enseñen, amor que te nutra y días tan luminosos como tu sonrisa. Que cada desafío te haga más fuerte y cada logro te recuerde lo capaz que eres.</p>
+
+      <p>Gracias por ser quien eres: una amiga leal, una compañía maravillosa y una persona que inspira. Te agradezco por ser mi amiga ♥</p>
+
+      <div class="signature">
+        <div>
+          <p class="from">Con todo mi cariño, Luli</p>
+       
+        </div>
+        <div>
+          <p class="extras">11 de diciembre de 2025</p>
+        </div>
+      </div>
+    <img src="imagen.png" alt="gatito" style="display:block;margin:20px auto;width:160px;">
+  </div>
+
+  <script>
+    // Crear confetti simple
+    const colors = ['#FF6FB5','#FFD17A','#8EF6C6','#6EC9FF','#C58CFF'];
+    const confetti = document.getElementById('confetti');
+    function makePiece(){
+      const el = document.createElement('div');
+      el.className='piece';
+      el.style.left = Math.random()*100+'%';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.width = (8 + Math.random()*10)+'px';
+      el.style.height = (12 + Math.random()*14)+'px';
+      el.style.borderRadius = (Math.random()>0.5? '3px':'50%');
+      el.style.animationDuration = (2.8 + Math.random()*2)+'s';
+      el.style.top = (-10 - Math.random()*10) + 'vh';
+      el.style.transform = 'rotate('+ (Math.random()*360) +'deg)';
+      confetti.appendChild(el);
+      setTimeout(()=>el.remove(),4200);
+    }
+    // Lluvia inicial
+    for(let i=0;i<30;i++){ setTimeout(makePiece, i*80); }
+    // Repetir intermitente
+    setInterval(()=>{ for(let i=0;i<12;i++){ setTimeout(makePiece, i*40) } }, 4200);
+
+    
+  </script>
+</body>
+</html>
